@@ -65,25 +65,7 @@
     stars.forEach(star => { const active = Number(star.dataset.rating) <= rating; star.classList.toggle("is-selected", active); star.setAttribute("aria-pressed", String(Number(star.dataset.rating) === rating)); });
     hint.textContent = ["","Poor","Could be better","Good","Very good","Excellent"][rating] + " — thank you for sharing.";
     track("rating_selected", {rating});
-    if (rating < 4) {
-      const message = [
-        "Hello Jayalakshmi Silks Customer Care,",
-        "I would like assistance regarding my showroom visit.",
-        "Showroom: " + showroom.name,
-        "My rating: " + rating + "/5 stars",
-        "Please hear my feedback and help resolve my concern."
-      ].join("\n");
-      const supportUrl = "https://wa.me/" + config.whatsappNumber + "?text=" + encodeURIComponent(message);
-      window.open(supportUrl, "_blank", "noopener,noreferrer");
-      hint.textContent = "We’re sorry your experience fell short. Customer Care is opening on WhatsApp to assist you.";
-    } else {
-      if (reviewUrl !== "#") {
-        window.open(reviewUrl, "_blank", "noopener,noreferrer");
-        hint.textContent = "Thank you for your rating. Google Reviews is opening so you can share your experience.";
-      } else {
-        hint.textContent = "Google Reviews is not configured for this showroom yet. Please contact Customer Care.";
-      }
-    }
+    hint.textContent = "Thank you for sharing. You can write a Google review or contact Customer Care using the options below.";
   }));
   google.addEventListener("click", () => track("google_review_click", {rating}));
   whatsapp.addEventListener("click", () => track("whatsapp_support_click", {rating}));
