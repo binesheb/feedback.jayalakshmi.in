@@ -98,7 +98,7 @@
     event.preventDefault();
     const message = document.getElementById("feedback-message").value.trim();
     const phone = document.getElementById("customer-phone").value.trim();
-    const phoneDigits = phone.replace(/\\D/g, "");
+    const phoneDigits = phone.replace(/\D/g, "");
     if (phoneDigits.length < 7 || phoneDigits.length > 15) {
       status.textContent = "Please enter a valid phone number so our Customer Care team can contact you.";
       document.getElementById("customer-phone").focus();
