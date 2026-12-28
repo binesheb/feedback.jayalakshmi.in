@@ -39,8 +39,8 @@ This release is PostgreSQL-only. It is a fresh database installation and does no
 
 - Public customer feedback pages for six showrooms.
 - Optional 1–5 star rating; feedback can be submitted without a rating.
-- 1–3 star selections route customers to WhatsApp Customer Care.
-- 4–5 star selections offer the configured Google review destination.
+- Selecting any rating records the selection without automatically opening a destination.
+- Every customer may voluntarily choose the configured Google review link or WhatsApp Customer Care, regardless of their rating; direct feedback remains available separately.
 - Feedback records with reference number, optional customer name, phone and message.
 - Administrator dashboard with event, rating, showroom and case analytics.
 - Daily activity, rating timeline and showroom performance reporting.

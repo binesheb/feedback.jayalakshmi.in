@@ -6,6 +6,8 @@ This file follows a simple chronological format. Add a new entry for every relea
 
 ## Unreleased
 
+- 2026-12-27: star selection no longer automatically opens a Google review or WhatsApp; every rating leaves both voluntary options available when configured. Code baseline `76d5eb31d4085959d76098e55b25bda56f3d996b`; [build and API integration run 52095908636](https://github.com/binesheb/jayalakshmi-customer-experience/actions/runs/52095908636) passed. Browser smoke and production deployment not verified.
+
 - Repository documentation expansion: architecture, development workflow, database reference and contribution guidance.
 - Clarified PostgreSQL-only deployment boundary, `main` branch installation, data safety and operational ownership.
 

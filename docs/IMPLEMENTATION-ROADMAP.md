@@ -1,6 +1,6 @@
 # Implementation roadmap — PostgreSQL release
 
-Last reviewed: 16 December 2026.
+Last reviewed: 28 December 2026.
 
 ## Objective
 
@@ -11,7 +11,7 @@ This release is a clean PostgreSQL installation. No SQLite migration/import is i
 ## Functional scope
 
 - Public showroom feedback pages and optional ratings.
-- Rating flow: 1–3 stars route customers to WhatsApp Customer Care; 4–5 stars offer the configured Google review destination.
+- Rating flow: every rating leaves both voluntary outbound options available; selecting a star records the rating and does not open either destination automatically.
 - Feedback can be submitted without selecting a rating.
 - Feedback records with reference number and optional customer contact details.
 - Administrator dashboard, daily activity, rating timeline and showroom performance.
@@ -157,3 +157,7 @@ Public release remains blocked until CX1 and the approved ingress/recovery gates
 CX-OPS-011 | Medium | Installer/updater interpreted leading-zero port numbers as octal; update merged mutable origin ref, wrote backups under inherited umask, and did not reload bind-mounted Nginx config. | Normalize decimal ports, lock in .git, merge inspected SHA, private backup output and recreate frontend only. | FIXED—UNVERIFIED; acceptance: synthetic leading-zero ports, concurrent process rejects, 0600 successful backup, exact inspected SHA and frontend endpoint serves new configuration; isolated staging health/restore pending; no ingress binding changed.
 
 Verification, 2026-12-25: Exact code commit 0c9c9af697065dab45d339b65e40759913c33842: all four shell files passed bash -n; decimal port synthetic examples pass, #293 (https://github.com/binesheb/jayalakshmi-customer-experience/actions/runs/51782223667) succeeded including shell syntax, Compose validation and PostgreSQL-backed integration tests. Full update and backup/restore drill still pending; status FIXED—UNVERIFIED for complete acceptance.
+
+## Customer feedback flow alignment — 2026-12-28
+
+Baseline `76d5eb31d4085959d76098e55b25bda56f3d996b` removes rating-triggered navigation from the main star-selection handler; Google review (when configured) and WhatsApp Customer Care remain voluntary actions at every rating. The separate optional-rating feedback submission path remains. [Build and integration run 52095908636](https://github.com/binesheb/jayalakshmi-customer-experience/actions/runs/52095908636) passed Compose validation, Python compilation, shell checks, PostgreSQL-backed API integration tests and image build on the exact code SHA. Browser-level checks of all five ratings, no-rating submission, destination clicks, popup behaviour and disabled/unconfigured Google links remain pending; the API CI run is not browser or production acceptance. No production or deployed configuration change is claimed.
