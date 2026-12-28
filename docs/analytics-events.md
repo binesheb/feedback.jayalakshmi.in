@@ -8,7 +8,7 @@ Production browser events are stored in the PostgreSQL `events` table through `P
 |---|---|---|
 | `page_view` | Customer portal page loaded | Unique person or verified QR scan |
 | `rating_selected` | Customer selected 1–5 stars | Submitted complaint or public review |
-| `google_review_click` | Google review destination opened/clicked | Review published |
+| `google_review_click` | Customer explicitly clicked the Google review link | Review published |
 | `whatsapp_support_click` | WhatsApp support link clicked | Message sent or complaint submitted |
 | `feedback_submitted` | Feedback form submitted and stored | Case resolved |
 
@@ -41,7 +41,7 @@ Feedback cases use `pending`, `assigned`, `in_progress` and `resolved`. The dash
 ## Data interpretation safeguards
 
 - Event totals are interactions, not deduplicated people or visits.
-- A rating selection is not necessarily a feedback submission.
+- A rating selection is not necessarily a feedback submission or an outbound link click; star selection does not automatically navigate.
 - A Google review click is not evidence of a published review.
 - A WhatsApp click is not evidence that a message was sent or received.
 - Case ageing is based on case creation time and excludes resolved cases.
