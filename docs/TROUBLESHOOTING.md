@@ -146,7 +146,7 @@ This release starts with a new PostgreSQL database and does not import the forme
 
 ## 12. Smoke tests
 
-`scripts/smoke-test.sh` mutates test data: uploads a logo, creates notifications, records an event, submits feedback and changes a case status. Run it only against a disposable test deployment or where generated records are acceptable.
+`scripts/smoke-test.sh` mutates test data: uploads a logo, creates notifications, records an event, submits feedback and changes a case status. Run it only against a disposable test deployment with `SMOKE_TEST_DISPOSABLE=YES` and `BASE_URL=http://127.0.0.1:<port>`. The script rejects other targets before any network request, bypasses proxies, and must never be pointed through a local tunnel or reverse proxy to production.
 
 ## 13. Escalation bundle
 

@@ -40,6 +40,8 @@ jobs:
         run: python -m py_compile app/main.py
       - name: Validate shell scripts
         run: bash -n install.sh update.sh reset-data.sh scripts/smoke-test.sh
+      - name: Test disposable smoke target guard
+        run: bash scripts/test-smoke-guard.sh
       # This test suite writes synthetic data only to the isolated CI PostgreSQL service.
       - name: Run PostgreSQL-backed API integration tests
         run: |
@@ -49,7 +51,7 @@ jobs:
             sleep 2
           done
           if ! curl -fsS http://127.0.0.1:8000/api/health >/dev/null; then cat /tmp/customer-experience.log; exit 1; fi
-          BASE_URL=http://127.0.0.1:8000 ADMIN_USERNAME=admin ADMIN_PASSWORD="$ADMIN_PASSWORD" bash scripts/smoke-test.sh
+          SMOKE_TEST_DISPOSABLE=YES BASE_URL=http://127.0.0.1:8000 ADMIN_USERNAME=admin ADMIN_PASSWORD="$ADMIN_PASSWORD" bash scripts/smoke-test.sh
           curl -fsS -u "admin:$ADMIN_PASSWORD" "http://127.0.0.1:8000/api/admin/summary?days=7" | python -c 'import json,sys; d=json.load(sys.stdin); required={"submitted_feedback","daily_activity","showroom_performance","live_operations","case_aging","rating_points"}; missing=required-set(d); assert not missing, f"Missing dashboard fields: {sorted(missing)}"; assert isinstance(d["submitted_feedback"],int); print("PASS PostgreSQL dashboard analytics")'
       - name: Build application image
         run: docker build -t jayalakshmi-customer-experience:test .

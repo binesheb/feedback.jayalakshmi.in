@@ -62,13 +62,13 @@ docker compose config --quiet
 docker compose up -d --build
 docker compose ps
 
-BASE_URL=http://127.0.0.1:3004 \
+SMOKE_TEST_DISPOSABLE=YES BASE_URL=http://127.0.0.1:3004 \
 ADMIN_USERNAME=admin \
 ADMIN_PASSWORD='replace-with-your-local-secret' \
 bash scripts/smoke-test.sh
 ```
 
-The example assumes the local `.env` and smoke-test credentials match. Use a separate local database/volume namespace if multiple worktrees or environments run on the same Docker host.
+The example assumes the local `.env` and smoke-test credentials match. The mutating smoke test requires an explicit disposable-data opt-in and a numeric IPv4 loopback HTTP port; do not point a loopback proxy at production. Use a separate local database/volume namespace if multiple worktrees or environments run on the same Docker host.
 
 ## Validation before a pull request
 
@@ -85,7 +85,7 @@ bash -n install.sh update.sh reset-data.sh scripts/smoke-test.sh
 docker compose config --quiet
 
 # PostgreSQL-backed API smoke test (mutates the target database)
-BASE_URL=http://127.0.0.1:3004 \
+SMOKE_TEST_DISPOSABLE=YES BASE_URL=http://127.0.0.1:3004 \
 ADMIN_USERNAME=admin \
 ADMIN_PASSWORD='your-local-test-password' \
 bash scripts/smoke-test.sh
