@@ -7,6 +7,14 @@ BASE_URL="${BASE_URL:-http://127.0.0.1:3004}"
 ADMIN_USERNAME="${ADMIN_USERNAME:-admin}"
 ADMIN_PASSWORD="${ADMIN_PASSWORD:-}"
 
+# A local address may still proxy to a real service. Explicitly acknowledge disposable data.
+[[ "${SMOKE_TEST_DISPOSABLE:-}" == "YES" ]] || { echo "Set SMOKE_TEST_DISPOSABLE=YES only for a disposable test deployment." >&2; exit 2; }
+[[ "$BASE_URL" =~ ^http://127\.0\.0\.1:[0-9]{1,5}$ ]] || { echo "Smoke tests require an explicit HTTP 127.0.0.1 port." >&2; exit 2; }
+port="${BASE_URL##*:}"
+(( 10#$port >= 1 && 10#$port <= 65535 )) || { echo "Invalid loopback port." >&2; exit 2; }
+# Do not forward even a loopback test through an environment-configured proxy.
+curl() { command curl --disable --noproxy "*" "$@"; }
+
 [[ -n "$ADMIN_PASSWORD" ]] || { echo "ADMIN_PASSWORD must be supplied by the test environment." >&2; exit 2; }
 AUTH="$ADMIN_USERNAME:$ADMIN_PASSWORD"
 echo "Checking $BASE_URL"
